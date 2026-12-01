@@ -1,0 +1,9 @@
+{
+  "name": "Tolo Butcher POS",
+  "short_name": "Tolo POS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1B1A19",
+  "theme_color": "#1B1A19",
+  "icons": [{ "src": "/tolo-logo.jpeg", "sizes": "1256x1256", "type": "image/jpeg" }]
+}

@@ -1,0 +1,28 @@
+---
+description: Rules that keep Tolo POS correct and audit-friendly
+alwaysApply: true
+---
+
+# Tolo POS — rules for any AI or developer changing this code
+
+## Money
+- All money maths happens on the SERVER in whole cents (server/money.js). Never trust a price, total or VAT sent from the browser. The client total is display-only.
+- Prices are VAT-inclusive. VAT is extracted per line: line * rate / (100 + rate), rounded to the cent.
+- Weights are kg with 3 decimals, converted to grams before multiplying.
+
+## Audit rules (enforced in db/schema.sql — do not weaken)
+- Never add DELETE or TRUNCATE on any table. Deactivate (is_active / status) instead.
+- transactions: the only allowed change is completed -> voided, with void_reason and voided_by.
+- audit_log, price_history, stock_movements, transaction_line_items, payments are append-only.
+- Stock on hand is SUM(stock_movements). Never store or overwrite a stock number.
+- Invoice numbers come from invoice_counter inside the sale transaction (gap-free). Do not use a sequence.
+- Every write goes through tx(staffId, fn) in server/db.js so triggers know who acted.
+- The app connects as tolo_app (no DELETE, no TRUNCATE, cannot disable triggers). Never point DATABASE_URL at the postgres superuser.
+- If a schema change seems to need any of the above relaxed, stop and ask the owner of the project first.
+
+## Roles
+- Owner (1), Manager (2), Cashier (3). Permissions live in role_permissions; check with requirePerm(), never with role_id comparisons in routes.
+- Only the Owner receives notifications. Only the Owner sees expected cash on an open till (blind cash-up).
+
+## After any change
+- Run: npm run db:setup -- --reset && npm run test:e2e   (dev database only). All tests must pass.

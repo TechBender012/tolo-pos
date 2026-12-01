@@ -1,0 +1,26 @@
+{
+  "name": "tolo-pos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Point of sale for Tolo Butcher: two tills, Manager and Owner back office, Owner notifications.",
+  "scripts": {
+    "db:setup": "node db/setup.js",
+    "dev": "node --watch server/index.js",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "start": "node server/index.js",
+    "test:e2e": "node tests/api.test.js",
+    "backup": "node scripts/backup.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.1"
+  }
+}
