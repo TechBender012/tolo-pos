@@ -6,7 +6,7 @@ language:  en
 
 tracker:
   driver:   github
-  repo:     TBD   # GitHub repo not created yet (owner/repo, e.g. <your-github-user>/tolo-pos). Fill in after creating it.
+  repo:     TechBender012/tolo-pos
   status:
     backlog:         { state: open, label: backlog }
     in_progress:     { state: open, label: in-progress }
@@ -36,8 +36,8 @@ git:
 scm:
   driver: github
   repos:
-    backend:  { repo: TBD }   # same GitHub repo as tracker.repo (single app: server/ + client/)
-    frontend: { repo: TBD }   # same GitHub repo as tracker.repo
+    backend:  { repo: TechBender012/tolo-pos }   # single app: server/ + client/
+    frontend: { repo: TechBender012/tolo-pos }
   mr_target: main
   branch_convention: '{branch_prefix}{id}'
 
